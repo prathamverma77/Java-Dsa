@@ -10,11 +10,11 @@ public class containsDuplicate {
 
         for (int num : nums) {
             if (!seen.add(num)) {
-                return true;   // add returned false → num already existed
+                return true;
             }
         }
 
-        return false;          // loop finished → all distinct
+        return false;
     }
 
     public static void main(String[] args) {
@@ -24,8 +24,8 @@ public class containsDuplicate {
         int[] b = {1, 2, 3, 4};
         int[] c = {1, 1, 1, 3, 3, 4, 3, 2, 4, 2};
 
-        System.out.println(solver.containsDuplicate(a)); // true
-        System.out.println(solver.containsDuplicate(b)); // false
-        System.out.println(solver.containsDuplicate(c)); // true
+        System.out.println(solver.containsDuplicate(a));
+        System.out.println(solver.containsDuplicate(b));
+        System.out.println(solver.containsDuplicate(c));
     }
 }
