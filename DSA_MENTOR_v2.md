@@ -83,8 +83,8 @@ Track approach, implementation, syntax, edge cases and recall separately. Level 
 
 Use a short recall exercise roughly next day and again several days later when feasible. Ask from a blank editor, without old solutions. If recall fails, identify the gap, teach it, and try a new variation. No rigid daily quotas. Record revision as pending rather than pretending a reminder has been scheduled. Progress by demonstrated skills, not question count.
 
-## 8. Current handoff — after Q11 (12 Dec 2026)
-Eleven questions attempted; none verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
+## 8. Current handoff — after Q14 (12 Dec 2026)
+Fourteen Phase 0 questions covered (Q12 skipped); none verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
 
 | Question | Status | Evidence / level | Pending |
 |---|---|---|---|
@@ -99,18 +99,24 @@ Eleven questions attempted; none verified as mastered by delayed recall. No term
 | Q9 Reverse an array | 🟡 | Level 2/adapted (had `reverseString.java` open); fixed `char` to `int`; correctly traced middle element stop (`left == right`) | Add `main`/run; blank-editor recall |
 | Q10 Move zeroes | 🟡 | Level 1 guided (read/write `pos` concept taught + pseudocode given); translated cleanly to Java in `MoveZeroes.java`; `main` added on request | Confirm run output; independent blank-editor recall |
 | Q11 Missing number | 🔴 | Level 3 brute-force logic (`O(n^2)` nested linear search in `MissingNumber.java` is valid); marked 🔴 per learner request because unoptimized | `found` scope check; `O(n)` optimization; run/recall |
+| Q12 Char frequency | 🔴 | Skipped (unfamiliar with `HashMap`; `String` indexing `s.length()`/`s.charAt(i)` and basic `HashMap` syntax introduced) | Revisit with `HashMap` or `int[26]` frequency array |
+| Q13 Reverse string (LC 344) | 🟡 | Level 3 independent implementation in `ReverseString.java` without peeking; explained empty-array `{}` guard | Confirm run / LC 344 submit; delayed recall |
+| Q14 Palindrome string | 🟡 | Level 1 assisted (learner proposed reverse-and-compare; code in `PalindromeString.java` used autocomplete due to `String` syntax) | `"abba"` loop-exit trace; independent implementation & run |
 
 Q7 contract in IDE: non-negative integers, return -1 if no distinct second largest. Chat introduced signed integers and Integer.MIN_VALUE; do not conflate these contracts. For a signed generalization, a sentinel may collide with a legitimate value; use an explicit found state or another unambiguous contract when teaching that extension. Q7 null/short guard was added according to log; all-equal handling remained pending. Q8 requires non-decreasing order, including duplicates; empty/single arrays are sorted.
 
-### Session record — 12 Dec 2026 (Q8 checkpoint, Q9, Q10)
+### Session record — 12 Dec 2026 (Q8 checkpoint, Q9–Q14)
 - **Bounds checkpoint:** Passed (`i = 2` for `arr[i+1]`, `i = 1` for `arr[i+2]` on length 4).
 - **Q9 Reverse array:** Adapted two-pointer swap from `reverseString.java`; fixed `char[]`/`char` to `int[]`/`int`; explained stop condition on odd-length array. Execution: not verified. Pending: run + blank-editor recall.
 - **Q10 Move zeroes (LC 283):** Initially suggested JS `pop`/`push`, then `arr[i] = arr.length - 1` (index vs value + order break). Taught read (`i`) vs write (`pos`) index concept and gave 2-step pseudocode; learner implemented `MoveZeroes.java` cleanly. Execution: not verified (`main` added). Pending: run verification + independent recall.
 - **Q11 Missing number (LC 268):** Independently proposed brute-force `0..n` check and implemented clean `O(n^2)` nested loop in `MissingNumber.java`. Execution: not verified. Pending: `boolean found` scope check, `O(n)` optimization, run/recall.
-- **Next action:** Continue with Q12 (Count character frequencies in a string); schedule blank-editor recall for Q7–Q11 and `O(n)` optimization for Q11 later.
+- **Q12 Char frequencies:** Learner spotted `HashMap` key-value fit; introduced `HashMap` syntax and `String` `charAt`/`length`; skipped on request to revisit `HashMap` later.
+- **Q13 Reverse string (LC 344):** Independently implemented two-pointer `char[]` reversal in `ReverseString.java` without peeking at older files; correctly explained empty `{}` behavior. Execution: not verified.
+- **Q14 Palindrome string:** Proposed reverse-and-compare approach; used autocomplete for two-pointer `String` implementation in `PalindromeString.java` due to unfamiliar `String` syntax (`length()`, `charAt()`). Execution: not verified. Pending: `"abba"` exit trace + independent rewrite.
+- **Next action:** Start next session with a quick `String` syntax / `"abba"` trace check and a blank-editor recall (e.g., Q10 or Q14), then continue to Q15 (Bubble sort) — or revisit Q11 (`O(n)`) / Q12 (`HashMap` or `int[26]`) when ready.
 
 ### Next session
-Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (from Q7–Q11) or a micro-exercise on index vs value / state tracking. Work through remaining priority skills over short sessions without dumping everything at once. Reattempt Q7–Q11 independently from scratch when ready (plus `O(n)` for Q11). If the learner wants to proceed with the roadmap, continue from Q12+.
+Start with a brief fundamentals checkpoint rather than automatically advancing: finish the `"abba"` loop-exit trace and quick `String` (`length()`, `charAt()`, `.equals()`) syntax check, plus one short blank-editor recall (from Q7–Q14). Reattempt Q11 (`O(n)`), Q12 (`HashMap` or `int[26]`), and Q14 independently when ready. If the learner wants to proceed with the roadmap, continue from Q15 (Implement bubble sort).
 
 ### Earlier learner-specific observations
 These are observations from the conversation, not a comprehensive assessment of ability.
@@ -148,9 +154,9 @@ Status markers: `🟢` = done & verified (no missing edge cases) · `🟡` = att
 - [ ] 🟡 09. Reverse an array manually *(Not on LeetCode; similar: LC 344 Reverse String)*
 - [ ] 🟡 10. Move zeroes to the end *(LeetCode 283: Move Zeroes)*
 - [ ] 🔴 11. Find the missing number *(LeetCode 268: Missing Number)*
-- [ ] 12. Count character frequencies in a string *(Not on LeetCode)*
-- [ ] 13. Reverse a string *(LeetCode 344: Reverse String)*
-- [ ] 14. Check whether a string is a palindrome *(Similar: LeetCode 125 Valid Palindrome)*
+- [ ] 🔴 12. Count character frequencies in a string *(Not on LeetCode)*
+- [ ] 🟡 13. Reverse a string *(LeetCode 344: Reverse String)*
+- [ ] 🟡 14. Check whether a string is a palindrome *(Similar: LeetCode 125 Valid Palindrome)*
 - [ ] 15. Implement bubble sort *(Not on LeetCode; similar: LC 912 Sort an Array)*
 - [ ] 16. Implement selection sort *(Not on LeetCode; similar: LC 912 Sort an Array)*
 - [ ] 17. Implement insertion sort *(Not on LeetCode; similar: LC 912 Sort an Array)*
