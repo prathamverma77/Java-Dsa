@@ -83,8 +83,8 @@ Track approach, implementation, syntax, edge cases and recall separately. Level 
 
 Use a short recall exercise roughly next day and again several days later when feasible. Ask from a blank editor, without old solutions. If recall fails, identify the gap, teach it, and try a new variation. No rigid daily quotas. Record revision as pending rather than pretending a reminder has been scheduled. Progress by demonstrated skills, not question count.
 
-## 8. Current handoff — after Q8 (12 Dec 2026)
-Eight questions attempted; none verified as mastered by delayed recall. IDE log reports code inspection, not confirmed successful test runs. Do not restart Q6 or assume Q8 was independently solved.
+## 8. Current handoff — after Q10 (12 Dec 2026)
+Ten questions attempted; none verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
 
 | Question | Status | Evidence / level | Pending |
 |---|---|---|---|
@@ -93,14 +93,22 @@ Eight questions attempted; none verified as mastered by delayed recall. IDE log 
 | Q3 Sum and average | 🟡 | Level 1 lookup + guidance; accumulation and cast | Independent reconstruction |
 | Q4 Even/odd | 🟡 | Level 3 logic; print syntax | Run/recall |
 | Q5 Linear search | 🟡 | Level 2 guided early return correction | Absent/duplicate target; recall |
-| Q6 Count occurrences | 🟡 | Level 3 approach and loop; initialization, return and wrapper needed help | Confirm compile/output; empty input |
-| Q7 Second largest distinct | 🟡 | Level 1 implementation assisted; two-pass approach independently generated | All-equal case unresolved in log; verify contract and recall |
-| Q8 Check sorted | 🟡 | Level 1 external lookup; adjacent comparison approach independent; premature return and off-by-one | Explain boundary and strict-increasing variation; recall |
+| Q6 Count occurrences | 🟡 | Level 3 approach and loop; initialization, return and wrapper fixed by learner | Confirm compile/output; empty input |
+| Q7 Second largest distinct | 🟡 | Level 1 implementation assisted; two-pass approach independently generated | All-equal case (`[5,5,5]`); verify contract and recall |
+| Q8 Check sorted | 🟡 | Level 1 external lookup; bounds checkpoint passed (`arr[i+1]`, `arr[i+2]`) | Strict-increasing variation; blank-editor recall |
+| Q9 Reverse an array | 🟡 | Level 2/adapted (had `reverseString.java` open); fixed `char` to `int`; correctly traced middle element stop (`left == right`) | Add `main`/run; blank-editor recall |
+| Q10 Move zeroes | 🟡 | Level 1 guided (read/write `pos` concept taught + pseudocode given); translated cleanly to Java in `MoveZeroes.java`; `main` added on request | Confirm run output; independent blank-editor recall |
 
 Q7 contract in IDE: non-negative integers, return -1 if no distinct second largest. Chat introduced signed integers and Integer.MIN_VALUE; do not conflate these contracts. For a signed generalization, a sentinel may collide with a legitimate value; use an explicit found state or another unambiguous contract when teaching that extension. Q7 null/short guard was added according to log; all-equal handling remained pending. Q8 requires non-decreasing order, including duplicates; empty/single arrays are sorted.
 
+### Session record — 12 Dec 2026 (Q8 checkpoint, Q9, Q10)
+- **Bounds checkpoint:** Passed (`i = 2` for `arr[i+1]`, `i = 1` for `arr[i+2]` on length 4).
+- **Q9 Reverse array:** Adapted two-pointer swap from `reverseString.java`; fixed `char[]`/`char` to `int[]`/`int`; explained stop condition on odd-length array. Execution: not verified. Pending: run + blank-editor recall.
+- **Q10 Move zeroes (LC 283):** Initially suggested JS `pop`/`push`, then `arr[i] = arr.length - 1` (index vs value + order break). Taught read (`i`) vs write (`pos`) index concept and gave 2-step pseudocode; learner implemented `MoveZeroes.java` cleanly. Execution: not verified (`main` added). Pending: run verification + independent recall.
+- **Next action:** Continue with Q11 (Find the missing number — LC 268); schedule blank-editor recall for Q7–Q10 in a later session.
+
 ### Next session
-Start with a brief fundamentals checkpoint rather than automatically advancing: one micro-exercise on loop bounds or early return, chosen based on the learner's state. Work through the six priority skills over one or more short sessions: state/initialization, accumulation, boolean conditions, bounds/indexing, return/break/continue, adjacent comparisons. Do not dump all six at once. Reattempt Q7 and Q8 independently when ready. If the learner explicitly wants to proceed, respect that and present Q9 (Reverse an array manually), leaving revision pending. Do not repeat already demonstrated concepts unnecessarily.
+Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (from Q7–Q10) or a micro-exercise on index vs value / state tracking. Work through remaining priority skills over short sessions without dumping everything at once. Reattempt Q7, Q8, Q9, Q10 independently from scratch when ready. If the learner wants to proceed with the roadmap, continue from Q11+.
 
 ### Earlier learner-specific observations
 These are observations from the conversation, not a comprehensive assessment of ability.
@@ -135,8 +143,8 @@ Status markers: `🟢` = done & verified (no missing edge cases) · `🟡` = att
 - [ ] 🟡 06. Count occurrences of an element *(Not on LeetCode)*
 - [ ] 🟡 07. Find the second largest distinct element *(Not on LeetCode)*
 - [ ] 🟡 08. Check whether an array is sorted *(Not on LeetCode; similar: LC 1752 Check if Array Is Sorted and Rotated)*
-- [ ] 09. Reverse an array manually *(Not on LeetCode; similar: LC 344 Reverse String)*
-- [ ] 10. Move zeroes to the end *(LeetCode 283: Move Zeroes)*
+- [ ] 🟡 09. Reverse an array manually *(Not on LeetCode; similar: LC 344 Reverse String)*
+- [ ] 🟡 10. Move zeroes to the end *(LeetCode 283: Move Zeroes)*
 - [ ] 11. Find the missing number *(LeetCode 268: Missing Number)*
 - [ ] 12. Count character frequencies in a string *(Not on LeetCode)*
 - [ ] 13. Reverse a string *(LeetCode 344: Reverse String)*
