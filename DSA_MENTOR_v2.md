@@ -83,8 +83,8 @@ Track approach, implementation, syntax, edge cases and recall separately. Level 
 
 Use a short recall exercise roughly next day and again several days later when feasible. Ask from a blank editor, without old solutions. If recall fails, identify the gap, teach it, and try a new variation. No rigid daily quotas. Record revision as pending rather than pretending a reminder has been scheduled. Progress by demonstrated skills, not question count.
 
-## 8. Current handoff — Phase 1 Q01 (13 Dec 2026)
-Phase 0 Q1–Q16 covered (Q12 skipped, Q16 paused before coding, Q17 deferred); Phase 1 Q01 attempted. None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
+## 8. Current handoff — Phase 1 Q04 (14 Dec 2026)
+Phase 0 Q1–Q16 covered (Q12 skipped, Q16 paused before coding, Q17 deferred); Phase 1 Q01–Q04 attempted. None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
 
 | Question | Status | Evidence / level | Pending |
 |---|---|---|---|
@@ -105,6 +105,9 @@ Phase 0 Q1–Q16 covered (Q12 skipped, Q16 paused before coding, Q17 deferred); 
 | Q15 Bubble sort | 🟡 | Level 2 guided (traced Pass 2 `[1,2,4,5]`; fixed `<` to `>`, added outer loop, fixed `arr[i]` to `arr[j]` in `BubbleSort.java`; `main` added; confused `- 1` vs `- i`) | Confirm run output; blank-editor recall |
 | Q16 Selection sort | 🔴 | Explained Pass 1 & Pass 2 (`13` swaps `29`); deferred before coding to start Phase 1 | `minIndex` tracking & full implementation |
 | P1-Q01 Contains Duplicate (LC 217) | 🟡 | Level 1 external lookup (`HashSet` in `phase0/ContainsDuplicate.java`); explained `HashSet` vs `HashMap` and `seen.add` boolean return (`[4,5,6]` check passed); `main` test cases added | Confirm run / LC 217 submit; independent recall |
+| P1-Q02 Valid Anagram (LC 242) | 🟡 | Level 1 assisted (`HashMap` syntax in `phase0/ValidAnagram.java`); explained length-mismatch check | Run/LC 242 submit; independent `HashMap` recall |
+| P1-Q03 Two Sum (LC 1) | 🟡 | Level 3 `O(n^2)` brute force in `TwoSum.java` (fixed `return true` to `new int[]{i,j}` + fallback); added `O(n)` `HashMap` version; `main` tests added | `[3,3]` `containsKey`-before-`put` trace; run/recall |
+| P1-Q04 Intersection of Two Arrays (LC 349) | 🟡 | Proposed brute-force match + `break`; assisted on `ArrayList` and `List->int[]` conversion in `IntersectionOfTwoArrays.java` | `!result.contains` check; run/LC 349 submit; `HashSet` optimization & recall |
 
 Q7 contract in IDE: non-negative integers, return -1 if no distinct second largest. Chat introduced signed integers and Integer.MIN_VALUE; do not conflate these contracts. For a signed generalization, a sentinel may collide with a legitimate value; use an explicit found state or another unambiguous contract when teaching that extension. Q7 null/short guard was added according to log; all-equal handling remained pending. Q8 requires non-decreasing order, including duplicates; empty/single arrays are sorted.
 
@@ -116,11 +119,12 @@ Q7 contract in IDE: non-negative integers, return -1 if no distinct second large
 - **Q12 Char frequencies:** Learner spotted `HashMap` key-value fit; introduced `HashMap` syntax and `String` `charAt`/`length`; skipped on request to revisit `HashMap` later.
 - **Q13 Reverse string (LC 344):** Independently implemented two-pointer `char[]` reversal in `ReverseString.java` without peeking at older files; correctly explained empty `{}` behavior. Execution: not verified.
 - **Q14 Palindrome string:** Proposed reverse-and-compare approach; used autocomplete for two-pointer `String` implementation in `PalindromeString.java` due to unfamiliar `String` syntax (`length()`, `charAt()`). Execution: not verified. Pending: `"abba"` exit trace + independent rewrite.
-- **13 Dec 2026 (Q15, Q16 intro -> Phase 1 Q01):** Learned Bubble Sort (`BubbleSort.java`), fixed `arr[i] > arr[i+1]` to `arr[j] > arr[j+1]`, clarified `- 1` (bounds) vs `- i` (already-sorted tail). Traced Selection Sort Pass 1 & 2, then paused Q16–Q17 to start Phase 1. For Contains Duplicate (`phase0/ContainsDuplicate.java`), learner used Google for `HashSet`; explained `HashSet` vs `HashMap` and `seen.add` boolean return; added `main` tests on request. Execution: not verified.
-- **Next action:** Continue with Phase 1 — Q02 Valid Anagram (LeetCode 242); revisit Q16/Q17 + earlier recalls when ready.
+- **13 Dec 2026 (Q15, Q16 intro -> Phase 1 Q01–Q03):** Learned Bubble Sort (`BubbleSort.java`), fixed `arr[i] > arr[i+1]` to `arr[j] > arr[j+1]`, clarified `- 1` (bounds) vs `- i` (already-sorted tail). Traced Selection Sort Pass 1 & 2, then paused Q16–Q17 to start Phase 1. Covered Contains Duplicate (`HashSet` lookup), Valid Anagram (`HashMap` assisted), and Two Sum (`O(n^2)` independent brute force + `O(n)` `HashMap` with `main` tests added). Execution: not verified.
+- **14 Dec 2026 (Phase 1 Q04):** Proposed brute-force match + `break` for Intersection of Two Arrays; assisted on `ArrayList` / `List->int[]` conversion in `IntersectionOfTwoArrays.java`. Execution: not verified.
+- **Next action:** Confirm `!result.contains` trace on Q04, then continue with Phase 1 — Q05 Remove Duplicates from Sorted Array (LeetCode 26) — or revisit pending recalls/optimizations when ready.
 
 ### Next session
-Start with a brief fundamentals checkpoint rather than automatically advancing: finish the `"abba"` loop-exit trace and quick `String` (`length()`, `charAt()`, `.equals()`) syntax check, plus one short blank-editor recall (from Q7–Q15, P1-Q01). Reattempt Q11 (`O(n)`), Q12 (`HashMap` or `int[26]`), Q14, and complete Q16–Q17 when ready. If the learner wants to proceed with Phase 1, continue from Phase 1 Q02+.
+Start with a brief fundamentals checkpoint rather than automatically advancing: finish the Q04 `!result.contains` trace (and/or Q03 `[3,3]` trace), plus one short blank-editor recall (from Q7–Q15, P1-Q01–Q04). Reattempt Q11 (`O(n)`), Q12 (`HashMap` or `int[26]`), Q14, and complete Q16–Q17 when ready. If the learner wants to proceed with Phase 1, continue from Phase 1 Q05+.
 
 ### Earlier learner-specific observations
 These are observations from the conversation, not a comprehensive assessment of ability.
@@ -168,9 +172,9 @@ Status markers: `🟢` = done & verified (no missing edge cases) · `🟡` = att
 ### Phase 1 — Essential interview problems
 
 - [ ] 🟡 01. Contains Duplicate *(LeetCode 217)*
-- [ ] 02. Valid Anagram *(LeetCode 242)*
-- [ ] 03. Two Sum — brute force, then hashing *(LeetCode 1)*
-- [ ] 04. Intersection of Two Arrays *(LeetCode 349)*
+- [ ] 🟡 02. Valid Anagram *(LeetCode 242)*
+- [ ] 🟡 03. Two Sum — brute force, then hashing *(LeetCode 1)*
+- [ ] 🟡 04. Intersection of Two Arrays *(LeetCode 349)*
 - [ ] 05. Remove Duplicates from Sorted Array *(LeetCode 26)*
 - [ ] 06. Remove Element *(LeetCode 27)*
 - [ ] 07. Valid Palindrome *(LeetCode 125)*
