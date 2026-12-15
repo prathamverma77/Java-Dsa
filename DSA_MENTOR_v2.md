@@ -83,8 +83,8 @@ Track approach, implementation, syntax, edge cases and recall separately. Level 
 
 Use a short recall exercise roughly next day and again several days later when feasible. Ask from a blank editor, without old solutions. If recall fails, identify the gap, teach it, and try a new variation. No rigid daily quotas. Record revision as pending rather than pretending a reminder has been scheduled. Progress by demonstrated skills, not question count.
 
-## 8. Current handoff — Phase 1 Q09 (15 Dec 2026)
-Phase 0 Q1–Q16 covered (Q12 skipped, Q16 paused before coding, Q17 deferred); Phase 1 Q01–Q09 attempted. None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
+## 8. Current handoff — Phase 1 Q10 (16 Dec 2026)
+Phase 0 Q1–Q16 covered (Q12 skipped, Q16 paused before coding, Q17 deferred); Phase 1 Q01–Q10 attempted. None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
 
 | Question | Status | Evidence / level | Pending |
 |---|---|---|---|
@@ -113,6 +113,7 @@ Phase 0 Q1–Q16 covered (Q12 skipped, Q16 paused before coding, Q17 deferred); 
 | P1-Q07 Valid Palindrome (LC 125) | 🟡 | Level 2 guided (proposed two-pointer skip non-alphanumeric approach independently; given `Character.isLetterOrDigit`/`toLowerCase` syntax; implemented cleanly in `ValidPalindrome.java` with inner `left < right` guards; `main` tests added) | Inner `left < right` guard check; run/LC 125 submit; recall |
 | P1-Q08 Valid Palindrome II (LC 680) | 🟡 | Level 2 guided (`ValidPalindrome2.java`: initially used 1-char lookahead + `deleted` flag; corrected via `"abbab"` counterexample to `isPalindrome(s, left+1, right) \|\| isPalindrome(s, left, right-1)` helper) | First-mismatch `return` check; `main`/run/LC 680 submit; recall |
 | P1-Q09 Best Time to Buy and Sell Stock (LC 121) | 🟡 | Level 3 logic (`BestTimeToBuyAndSellStock.java`: independently wrote `O(n)` `minPrice` + `maxProfit` single pass; fixed `prices[1]` typo to `prices[i]`; `main` tests added) | Confirm `else` skip reasoning & run/LC 121 submit; recall |
+| P1-Q10 Maximum Subarray (LC 53) | 🟡 | Kadane-style `bestEnding`/`ans` implemented in `MaximumSubarray.java`; `main` tests added; bug: loop starts at `i = 0` instead of `i = 1`, double-counting `nums[0]` | Fix `i = 0` -> `i = 1`; explain Kadane logic & run/LC 53 submit; recall |
 
 Q7 contract in IDE: non-negative integers, return -1 if no distinct second largest. Chat introduced signed integers and Integer.MIN_VALUE; do not conflate these contracts. For a signed generalization, a sentinel may collide with a legitimate value; use an explicit found state or another unambiguous contract when teaching that extension. Q7 null/short guard was added according to log; all-equal handling remained pending. Q8 requires non-decreasing order, including duplicates; empty/single arrays are sorted.
 
@@ -130,10 +131,11 @@ Q7 contract in IDE: non-negative integers, return -1 if no distinct second large
   - Q07 Valid Palindrome (LC 125): Independently proposed two-pointer skip-non-alphanumeric approach; given `Character.isLetterOrDigit`/`toLowerCase` syntax; implemented cleanly in `ValidPalindrome.java` with `main` tests added.
   - Q08 Valid Palindrome II (LC 680): Initially coded `deleted` flag + 1-char lookahead (`ValidPalindrome2.java`), exposed on `"abbab"`, then implemented clean `isPalindrome` helper checking both `left + 1` and `right - 1`.
   - Q09 Best Time to Buy and Sell Stock (LC 121): Clarified normal loops vs `HashMap`; independently wrote `O(n)` `minPrice`/`maxProfit` loop (`BestTimeToBuyAndSellStock.java`) and fixed `prices[1]` typo to `prices[i]`; `main` tests added. Execution: not verified.
-- **Next action:** Continue with Phase 1 — Q10 Maximum Subarray (LeetCode 53) — or run/submit Q07–Q09 and do a quick blank-editor recall when ready.
+- **16 Dec 2026 (Phase 1 Q10):** Implemented Kadane-style `bestEnding`/`ans` in `MaximumSubarray.java` (`main` tests added); flagged `i = 0` loop-start bug that double-counts `nums[0]`. Execution: not verified.
+- **Next action:** Fix `i = 0` → `i = 1` in `MaximumSubarray.java` and verify outputs (`6, 5, 5, -2`), then continue to Phase 1 — Q11 Product of Array Except Self (LeetCode 238) or run a short recall checkpoint.
 
 ### Next session
-Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (from Q7–Q15, P1-Q01–Q09) or quick reasoning check (Q07 inner guard / Q09 `else` skip). Reattempt Q11 (`O(n)`), Q12 (`HashMap` or `int[26]`), Q14, and complete Q16–Q17 when ready. If the learner wants to proceed with Phase 1, continue from Phase 1 Q10+.
+Start with a brief fundamentals checkpoint rather than automatically advancing: confirm the `i = 1` fix on Q10 + why `bestEnding` resets to `nums[i]`, plus one short blank-editor recall (from Q7–Q15, P1-Q01–Q10). Reattempt Q11 (`O(n)`), Q12 (`HashMap` or `int[26]`), Q14, and complete Q16–Q17 when ready. If the learner wants to proceed with Phase 1, continue from Phase 1 Q11+.
 
 ### Earlier learner-specific observations
 These are observations from the conversation, not a comprehensive assessment of ability.
@@ -191,7 +193,7 @@ Status markers: `🟢` = done & verified (no missing edge cases) · `🟡` = att
 - [ ] 🟡 07. Valid Palindrome *(LeetCode 125)*
 - [ ] 🟡 08. Valid Palindrome II *(LeetCode 680)*
 - [ ] 🟡 09. Best Time to Buy and Sell Stock *(LeetCode 121)*
-- [ ] 10. Maximum Subarray *(LeetCode 53)*
+- [ ] 🟡 10. Maximum Subarray *(LeetCode 53)*
 - [ ] 11. Product of Array Except Self *(LeetCode 238)*
 - [ ] 12. Rotate Array *(LeetCode 189)*
 - [ ] 13. Merge Sorted Array *(LeetCode 88)*
