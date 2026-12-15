@@ -83,8 +83,8 @@ Track approach, implementation, syntax, edge cases and recall separately. Level 
 
 Use a short recall exercise roughly next day and again several days later when feasible. Ask from a blank editor, without old solutions. If recall fails, identify the gap, teach it, and try a new variation. No rigid daily quotas. Record revision as pending rather than pretending a reminder has been scheduled. Progress by demonstrated skills, not question count.
 
-## 8. Current handoff — Phase 1 Q07 (15 Dec 2026)
-Phase 0 Q1–Q16 covered (Q12 skipped, Q16 paused before coding, Q17 deferred); Phase 1 Q01–Q07 attempted. None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
+## 8. Current handoff — Phase 1 Q09 (15 Dec 2026)
+Phase 0 Q1–Q16 covered (Q12 skipped, Q16 paused before coding, Q17 deferred); Phase 1 Q01–Q09 attempted. None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
 
 | Question | Status | Evidence / level | Pending |
 |---|---|---|---|
@@ -111,6 +111,8 @@ Phase 0 Q1–Q16 covered (Q12 skipped, Q16 paused before coding, Q17 deferred); 
 | P1-Q05 Remove Duplicates (LC 26) | 🟡 | Level 1 assisted (spotted sorted neighbor comparison; assisted on two-pointer `i`/`j` code in `RemoveDuplicates.java`; `main` tests added) | `return i + 1` check; run/LC 26 submit; blank-editor recall |
 | P1-Q06 Remove Element (LC 27) | 🟡 | Level 1 external lookup (`RemoveElement.java`); clarified `k` means kept count and write-pointer `count` (`!= val`); `[4,3,5], val=3` trace checked | Run/LC 27 submit; blank-editor recall |
 | P1-Q07 Valid Palindrome (LC 125) | 🟡 | Level 2 guided (proposed two-pointer skip non-alphanumeric approach independently; given `Character.isLetterOrDigit`/`toLowerCase` syntax; implemented cleanly in `ValidPalindrome.java` with inner `left < right` guards; `main` tests added) | Inner `left < right` guard check; run/LC 125 submit; recall |
+| P1-Q08 Valid Palindrome II (LC 680) | 🟡 | Level 2 guided (`ValidPalindrome2.java`: initially used 1-char lookahead + `deleted` flag; corrected via `"abbab"` counterexample to `isPalindrome(s, left+1, right) \|\| isPalindrome(s, left, right-1)` helper) | First-mismatch `return` check; `main`/run/LC 680 submit; recall |
+| P1-Q09 Best Time to Buy and Sell Stock (LC 121) | 🟡 | Level 3 logic (`BestTimeToBuyAndSellStock.java`: independently wrote `O(n)` `minPrice` + `maxProfit` single pass; fixed `prices[1]` typo to `prices[i]`; `main` tests added) | Confirm `else` skip reasoning & run/LC 121 submit; recall |
 
 Q7 contract in IDE: non-negative integers, return -1 if no distinct second largest. Chat introduced signed integers and Integer.MIN_VALUE; do not conflate these contracts. For a signed generalization, a sentinel may collide with a legitimate value; use an explicit found state or another unambiguous contract when teaching that extension. Q7 null/short guard was added according to log; all-equal handling remained pending. Q8 requires non-decreasing order, including duplicates; empty/single arrays are sorted.
 
@@ -124,11 +126,14 @@ Q7 contract in IDE: non-negative integers, return -1 if no distinct second large
 - **Q14 Palindrome string:** Proposed reverse-and-compare approach; used autocomplete for two-pointer `String` implementation in `PalindromeString.java` due to unfamiliar `String` syntax (`length()`, `charAt()`). Execution: not verified. Pending: `"abba"` exit trace + independent rewrite.
 - **13 Dec 2026 (Q15, Q16 intro -> Phase 1 Q01–Q03):** Learned Bubble Sort (`BubbleSort.java`), fixed `arr[i] > arr[i+1]` to `arr[j] > arr[j+1]`, clarified `- 1` (bounds) vs `- i` (already-sorted tail). Traced Selection Sort Pass 1 & 2, then paused Q16–Q17 to start Phase 1. Covered Contains Duplicate (`HashSet` lookup), Valid Anagram (`HashMap` assisted), and Two Sum (`O(n^2)` independent brute force + `O(n)` `HashMap` with `main` tests added). Execution: not verified.
 - **14 Dec 2026 (Phase 1 Q04–Q06):** Proposed brute-force match + `break` for Intersection of Two Arrays, assisted on `ArrayList` / `List->int[]` (`IntersectionOfTwoArrays.java`), explained `!result.contains` check. For Remove Duplicates (`RemoveDuplicates.java`), spotted sorted neighbor idea and took help on `i`/`j` two-pointer implementation (`main` tests added). For Remove Element (`RemoveElement.java`), clarified `k` means kept elements (not removed) and write-pointer `count`; learner used Google lookup for final code. Execution: not verified.
-- **15 Dec 2026 (Phase 1 Q07):** Independently proposed two-pointer skip-non-alphanumeric approach for Valid Palindrome; clarified single `while (start < end)` vs two `for` loops and provided `Character.isLetterOrDigit`/`toLowerCase` syntax; implemented cleanly in `ValidPalindrome.java` with `main` tests added. Execution: not verified.
-- **Next action:** Check inner `left < right` guard on `",,,"`, then continue with Phase 1 — Q08 Valid Palindrome II (LeetCode 680) — or do a quick blank-editor recall when ready.
+- **15 Dec 2026 (Phase 1 Q07–Q09):**
+  - Q07 Valid Palindrome (LC 125): Independently proposed two-pointer skip-non-alphanumeric approach; given `Character.isLetterOrDigit`/`toLowerCase` syntax; implemented cleanly in `ValidPalindrome.java` with `main` tests added.
+  - Q08 Valid Palindrome II (LC 680): Initially coded `deleted` flag + 1-char lookahead (`ValidPalindrome2.java`), exposed on `"abbab"`, then implemented clean `isPalindrome` helper checking both `left + 1` and `right - 1`.
+  - Q09 Best Time to Buy and Sell Stock (LC 121): Clarified normal loops vs `HashMap`; independently wrote `O(n)` `minPrice`/`maxProfit` loop (`BestTimeToBuyAndSellStock.java`) and fixed `prices[1]` typo to `prices[i]`; `main` tests added. Execution: not verified.
+- **Next action:** Continue with Phase 1 — Q10 Maximum Subarray (LeetCode 53) — or run/submit Q07–Q09 and do a quick blank-editor recall when ready.
 
 ### Next session
-Start with a brief fundamentals checkpoint rather than automatically advancing: finish the Q07 inner `left < right` guard check, plus one short blank-editor recall (from Q7–Q15, P1-Q01–Q07). Reattempt Q11 (`O(n)`), Q12 (`HashMap` or `int[26]`), Q14, and complete Q16–Q17 when ready. If the learner wants to proceed with Phase 1, continue from Phase 1 Q08+.
+Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (from Q7–Q15, P1-Q01–Q09) or quick reasoning check (Q07 inner guard / Q09 `else` skip). Reattempt Q11 (`O(n)`), Q12 (`HashMap` or `int[26]`), Q14, and complete Q16–Q17 when ready. If the learner wants to proceed with Phase 1, continue from Phase 1 Q10+.
 
 ### Earlier learner-specific observations
 These are observations from the conversation, not a comprehensive assessment of ability.
@@ -184,8 +189,8 @@ Status markers: `🟢` = done & verified (no missing edge cases) · `🟡` = att
 
 - [ ] 🟡 06. Remove Element *(LeetCode 27)*
 - [ ] 🟡 07. Valid Palindrome *(LeetCode 125)*
-- [ ] 08. Valid Palindrome II *(LeetCode 680)*
-- [ ] 09. Best Time to Buy and Sell Stock *(LeetCode 121)*
+- [ ] 🟡 08. Valid Palindrome II *(LeetCode 680)*
+- [ ] 🟡 09. Best Time to Buy and Sell Stock *(LeetCode 121)*
 - [ ] 10. Maximum Subarray *(LeetCode 53)*
 - [ ] 11. Product of Array Except Self *(LeetCode 238)*
 - [ ] 12. Rotate Array *(LeetCode 189)*
