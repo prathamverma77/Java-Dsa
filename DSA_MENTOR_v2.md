@@ -83,8 +83,8 @@ Track approach, implementation, syntax, edge cases and recall separately. Level 
 
 Use a short recall exercise roughly next day and again several days later when feasible. Ask from a blank editor, without old solutions. If recall fails, identify the gap, teach it, and try a new variation. No rigid daily quotas. Record revision as pending rather than pretending a reminder has been scheduled. Progress by demonstrated skills, not question count.
 
-## 8. Current handoff — Phase 1 Q12 (17 Dec 2026)
-Phase 0 Q1–Q16 covered (Q12 skipped, Q16 paused before coding, Q17 deferred); Phase 1 Q01–Q12 attempted. None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
+## 8. Current handoff — Phase 1 Q14 skipped (17 Dec 2026)
+Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01–Q13 attempted, Q14 skipped. None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
 
 | Question | Status | Evidence / level | Pending |
 |---|---|---|---|
@@ -104,6 +104,7 @@ Phase 0 Q1–Q16 covered (Q12 skipped, Q16 paused before coding, Q17 deferred); 
 | Q14 Palindrome string | 🟡 | Level 1 assisted (learner proposed reverse-and-compare; code in `PalindromeString.java` used autocomplete due to `String` syntax) | `"abba"` loop-exit trace; independent implementation & run |
 | Q15 Bubble sort | 🟡 | Level 2 guided (traced Pass 2 `[1,2,4,5]`; fixed `<` to `>`, added outer loop, fixed `arr[i]` to `arr[j]` in `BubbleSort.java`; `main` added; confused `- 1` vs `- i`) | Confirm run output; blank-editor recall |
 | Q16 Selection sort | 🔴 | Explained Pass 1 & Pass 2 (`13` swaps `29`); deferred before coding to start Phase 1 | `minIndex` tracking & full implementation |
+| Q17 Insertion sort | 🔴 | Deferred before starting Phase 1 (marked 🔴 per learner request) | Learn & implement insertion sort |
 | P1-Q01 Contains Duplicate (LC 217) | 🟡 | Level 1 external lookup (`HashSet` in `phase0/ContainsDuplicate.java`); explained `HashSet` vs `HashMap` and `seen.add` boolean return (`[4,5,6]` check passed); `main` test cases added | Confirm run / LC 217 submit; independent recall |
 | P1-Q02 Valid Anagram (LC 242) | 🟡 | Level 1 assisted (`HashMap` syntax in `phase0/ValidAnagram.java`); explained length-mismatch check | Run/LC 242 submit; independent `HashMap` recall |
 | P1-Q03 Two Sum (LC 1) | 🟡 | Level 3 `O(n^2)` brute force in `TwoSum.java` (fixed `return true` to `new int[]{i,j}` + fallback); added `O(n)` `HashMap` version; `main` tests added | `[3,3]` `containsKey`-before-`put` trace; run/recall |
@@ -116,6 +117,8 @@ Phase 0 Q1–Q16 covered (Q12 skipped, Q16 paused before coding, Q17 deferred); 
 | P1-Q10 Maximum Subarray (LC 53) | 🟡 | Kadane-style `bestEnding`/`ans` implemented in `MaximumSubarray.java` (`main` tests added; learner fixed `i = 0` -> `i = 1` double-count bug) | Explain Kadane reset & run/LC 53 submit; recall |
 | P1-Q11 Product Except Self (LC 238) | 🟡 | Clean `O(n^2)` brute force in `ProductExceptSelf.java` (handles zeroes without division) | `O(n)` left/right prefix-suffix optimization; `main`/run; recall |
 | P1-Q12 Rotate Array (LC 189) | 🟡 | Clean `O(n * k)` single-step right shift with `k = k % n` in `RotateArray.java`; `main` tests added | Empty-array `n == 0` guard; `O(n)` reversal optimization; run/recall |
+| P1-Q13 Merge Sorted Array (LC 88) | 🟡 | Level 2/assisted (proposed zero-filter + sort, clarified real-`0` trap; implemented `O(m+n)` backward 3-pointer merge in `MergeSortedArray.java`; `main` tests added; line 11 `nums1[k] = nums1[i]` fixed on request) | Why `while (j >= 0)` is needed; run/LC 88 submit; blank-editor recall |
+| P1-Q14 Group Anagrams (LC 49) | 🔴 | Skipped on request (marked 🔴; revisit alongside `HashMap`) | `HashMap` grouping & implementation |
 
 Q7 contract in IDE: non-negative integers, return -1 if no distinct second largest. Chat introduced signed integers and Integer.MIN_VALUE; do not conflate these contracts. For a signed generalization, a sentinel may collide with a legitimate value; use an explicit found state or another unambiguous contract when teaching that extension. Q7 null/short guard was added according to log; all-equal handling remained pending. Q8 requires non-decreasing order, including duplicates; empty/single arrays are sorted.
 
@@ -134,13 +137,15 @@ Q7 contract in IDE: non-negative integers, return -1 if no distinct second large
   - Q08 Valid Palindrome II (LC 680): Initially coded `deleted` flag + 1-char lookahead (`ValidPalindrome2.java`), exposed on `"abbab"`, then implemented clean `isPalindrome` helper checking both `left + 1` and `right - 1`.
   - Q09 Best Time to Buy and Sell Stock (LC 121): Clarified normal loops vs `HashMap`; independently wrote `O(n)` `minPrice`/`maxProfit` loop (`BestTimeToBuyAndSellStock.java`) and fixed `prices[1]` typo to `prices[i]`; `main` tests added. Execution: not verified.
 - **16 Dec 2026 (Phase 1 Q10):** Implemented Kadane-style `bestEnding`/`ans` in `MaximumSubarray.java` (`main` tests added); learner fixed `i = 0` → `i = 1` loop-start bug. Execution: not verified.
-- **17 Dec 2026 (Phase 1 Q11–Q12):**
+- **17 Dec 2026 (Phase 1 Q11–Q14):**
   - Q11 Product Except Self (LC 238): Clean `O(n^2)` brute force in `ProductExceptSelf.java`; moved on before `O(n)` prefix/suffix optimization.
-  - Q12 Rotate Array (LC 189): Clean `O(n * k)` single-step right rotation with `k = k % n` in `RotateArray.java` (`main` tests added). Execution: not verified.
-- **Next action:** Continue with Phase 1 — Q13 Merge Sorted Array (LeetCode 88) — or revisit `O(n)` optimizations for Q11/Q12 when ready.
+  - Q12 Rotate Array (LC 189): Clean `O(n * k)` single-step right rotation with `k = k % n` in `RotateArray.java` (`main` tests added).
+  - Q13 Merge Sorted Array (LC 88): Proposed zero-filter + sort (clarified real-`0` trap); implemented `O(m+n)` backward 3-pointer merge in `MergeSortedArray.java`; `main` tests added and line 11 fixed to `nums1[k] = nums1[i]` on request.
+  - Q14 Group Anagrams (LC 49) & Phase 0 Q17 Insertion Sort marked 🔴 (skipped/deferred on request). Execution: not verified.
+- **Next action:** Continue with Phase 1 — Q15 Longest Consecutive Sequence (LeetCode 128) — or revisit `O(n)` optimizations and `HashMap` problems when ready.
 
 ### Next session
-Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (from Q7–Q15, P1-Q01–Q12) or quick `O(n)` optimization step on P1-Q11/Q12. Reattempt Q11 (`O(n)`), Q12 (`HashMap` or `int[26]`), Q14, and complete Q16–Q17 when ready. If the learner wants to proceed with Phase 1, continue from Phase 1 Q13+.
+Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (from Q7–Q15, P1-Q01–Q13) or quick `while (j >= 0)` check on Q13. Reattempt Q11 (`O(n)`), Q12 (`HashMap` or `int[26]`), Q14, Q16–Q17, P1-Q11/Q12 (`O(n)`), and P1-Q14 (`Group Anagrams`) when ready. If the learner wants to proceed with Phase 1, continue from Phase 1 Q15+.
 
 ### Earlier learner-specific observations
 These are observations from the conversation, not a comprehensive assessment of ability.
@@ -183,7 +188,7 @@ Status markers: `🟢` = done & verified (no missing edge cases) · `🟡` = att
 - [ ] 🟡 14. Check whether a string is a palindrome *(Similar: LeetCode 125 Valid Palindrome)*
 - [ ] 🟡 15. Implement bubble sort *(Not on LeetCode; similar: LC 912 Sort an Array)*
 - [ ] 🔴 16. Implement selection sort *(Not on LeetCode; similar: LC 912 Sort an Array)*
-- [ ] 17. Implement insertion sort *(Not on LeetCode; similar: LC 912 Sort an Array)*
+- [ ] 🔴 17. Implement insertion sort *(Not on LeetCode; similar: LC 912 Sort an Array)*
 
 ### Phase 1 — Essential interview problems
 
@@ -201,8 +206,8 @@ Status markers: `🟢` = done & verified (no missing edge cases) · `🟡` = att
 - [ ] 🟡 10. Maximum Subarray *(LeetCode 53)*
 - [ ] 🟡 11. Product of Array Except Self *(LeetCode 238)*
 - [ ] 🟡 12. Rotate Array *(LeetCode 189)*
-- [ ] 13. Merge Sorted Array *(LeetCode 88)*
-- [ ] 14. Group Anagrams *(LeetCode 49)*
+- [ ] 🟡 13. Merge Sorted Array *(LeetCode 88)*
+- [ ] 🔴 14. Group Anagrams *(LeetCode 49)*
 - [ ] 15. Longest Consecutive Sequence *(LeetCode 128)*
 - [ ] 16. 3Sum *(LeetCode 15)*
 - [ ] 17. Container With Most Water *(LeetCode 11)*
