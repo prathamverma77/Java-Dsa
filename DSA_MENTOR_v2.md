@@ -83,8 +83,8 @@ Track approach, implementation, syntax, edge cases and recall separately. Level 
 
 Use a short recall exercise roughly next day and again several days later when feasible. Ask from a blank editor, without old solutions. If recall fails, identify the gap, teach it, and try a new variation. No rigid daily quotas. Record revision as pending rather than pretending a reminder has been scheduled. Progress by demonstrated skills, not question count.
 
-## 8. Current handoff — Phase 2 Q01 (18 Dec 2026)
-Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01–Q16 covered (Q14 skipped, Q17–Q18 skipped as prior `BasicPractice` familiarity, unverified in `phase1`). Starting Phase 2 Q01. None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
+## 8. Current handoff — Phase 2 Q02 (18 Dec 2026)
+Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01–Q16 covered (Q14 skipped, Q17–Q18 skipped/🔴); Phase 2 Q01 attempted. None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
 
 | Question | Status | Evidence / level | Pending |
 |---|---|---|---|
@@ -123,6 +123,7 @@ Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01�
 | P1-Q16 3Sum (LC 15) | 🟡 | Initially attempted 3-loop brute force (bounds `n-3`/`n-2`/`n-1` & `List` syntax gaps); switched to `O(n^2)` sorted two-pointer solution in `ThreeSum.java`; `main` tests added | `nums[i] == nums[i-1]` skip check; run/LC 15 submit; blank-editor recall |
 | P1-Q17 Container Most Water (LC 11) | 🔴 | Skipped on request (prior `BasicPractice/containerWithMostWater.java`; not verified from scratch in `phase1`) | Blank-editor recall & verification |
 | P1-Q18 Merge Intervals (LC 56) | 🔴 | Skipped on request (prior `BasicPractice/mergeIntervals.java`; not verified from scratch in `phase1`) | Blank-editor recall & verification |
+| P2-Q01 Max Sum Subarray Size K | 🟡 | Level 1 assisted (spotted fixed sliding window pattern; watched lecture and implemented `MaxSumSubarraySizeK.java`; `main` tests added) | Explain `arr[low - 1]`; run verification; blank-editor recall |
 
 Q7 contract in IDE: non-negative integers, return -1 if no distinct second largest. Chat introduced signed integers and Integer.MIN_VALUE; do not conflate these contracts. For a signed generalization, a sentinel may collide with a legitimate value; use an explicit found state or another unambiguous contract when teaching that extension. Q7 null/short guard was added according to log; all-equal handling remained pending. Q8 requires non-decreasing order, including duplicates; empty/single arrays are sorted.
 
@@ -149,10 +150,11 @@ Q7 contract in IDE: non-negative integers, return -1 if no distinct second large
   - Q15 Longest Consecutive Sequence (LC 128): Brute-force `contains` streak search in `LongestConsecutive.java`; fixed mechanical syntax (moved `contains` inside class + added `static`).
   - Q16 3Sum (LC 15): Initially wrote 3-loop brute force (`n-3`/`n-2`/`n-1` bounds & `List` syntax gaps); implemented `O(n^2)` sorted two-pointer solution in `ThreeSum.java` (`main` tests added). Execution: not verified.
   - Q17–Q18 skipped on request (prior `BasicPractice` familiarity; unverified in `phase1`). Moved to `src/phase2/` (`MaxSumSubarraySizeK.java`).
-- **Next action:** Start Phase 2 — Q01 Maximum Sum Subarray of Size K; schedule blank-editor recall for Phase 0/1 pending items when ready.
+- **18 Dec 2026 (Phase 2 Q01):** Contrasted fixed-window size `k` vs Kadane's; learner spotted sliding window, watched a lecture, and implemented `MaxSumSubarraySizeK.java` cleanly (`main` tests added). Execution: not verified.
+- **Next action:** Continue with Phase 2 — Q02 Longest Substring Without Repeating Characters (LeetCode 3); schedule blank-editor recall for Phase 0/1/2 pending items when ready.
 
 ### Next session
-Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (from Q7–Q15, P1-Q01–Q18) or Q16 `nums[i] == nums[i-1]` check. Reattempt Q11 (`O(n)`), Q12 (`HashMap` or `int[26]`), Q14, Q16–Q17, P1-Q11/Q12/Q15 (`O(n)`), P1-Q14 (`Group Anagrams`), and P1-Q17/Q18 from scratch when ready. If the learner wants to proceed with Phase 2, continue from Phase 2 Q01+.
+Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (from Phase 0/1 or P2-Q01) or `arr[low - 1]` check on P2-Q01. Reattempt Q11 (`O(n)`), Q12 (`HashMap` or `int[26]`), Q14, Q16–Q17, P1-Q11/Q12/Q15 (`O(n)`), P1-Q14, and P1-Q17/Q18 from scratch when ready. If the learner wants to proceed with Phase 2, continue from Phase 2 Q02+.
 
 ### Earlier learner-specific observations
 These are observations from the conversation, not a comprehensive assessment of ability.
@@ -222,7 +224,7 @@ Status markers: `🟢` = done & verified (no missing edge cases) · `🟡` = att
 
 ### Phase 2 — Core problem-solving patterns
 
-- [ ] 01. Maximum Sum Subarray of Size K *(Not on LeetCode as exact problem)*
+- [ ] 🟡 01. Maximum Sum Subarray of Size K *(Not on LeetCode as exact problem)*
 - [ ] 02. Longest Substring Without Repeating Characters *(LeetCode 3)*
 - [ ] 03. Longest Repeating Character Replacement *(LeetCode 424)*
 - [ ] 04. Subarray Sum Equals K *(LeetCode 560)*

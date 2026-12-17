@@ -31,4 +31,11 @@ public class MaxSumSubarraySizeK {
 
         return res;
     }
+
+    public static void main(String[] args) {
+        System.out.println(maxSumSubarray(new int[]{2, 1, 5, 1, 3, 2}, 3));
+        System.out.println(maxSumSubarray(new int[]{2, 3, 4, 1, 5}, 2));
+        System.out.println(maxSumSubarray(new int[]{-4, -1, -2, -5}, 2));
+        System.out.println(maxSumSubarray(new int[]{5, 10}, 2));
+    }
 }
