@@ -83,8 +83,8 @@ Track approach, implementation, syntax, edge cases and recall separately. Level 
 
 Use a short recall exercise roughly next day and again several days later when feasible. Ask from a blank editor, without old solutions. If recall fails, identify the gap, teach it, and try a new variation. No rigid daily quotas. Record revision as pending rather than pretending a reminder has been scheduled. Progress by demonstrated skills, not question count.
 
-## 8. Current handoff — Phase 1 Q14 skipped (17 Dec 2026)
-Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01–Q13 attempted, Q14 skipped. None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
+## 8. Current handoff — Phase 1 Q15 (17 Dec 2026)
+Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01–Q15 covered (Q14 skipped). None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
 
 | Question | Status | Evidence / level | Pending |
 |---|---|---|---|
@@ -119,6 +119,7 @@ Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01�
 | P1-Q12 Rotate Array (LC 189) | 🟡 | Clean `O(n * k)` single-step right shift with `k = k % n` in `RotateArray.java`; `main` tests added | Empty-array `n == 0` guard; `O(n)` reversal optimization; run/recall |
 | P1-Q13 Merge Sorted Array (LC 88) | 🟡 | Level 2/assisted (proposed zero-filter + sort, clarified real-`0` trap; implemented `O(m+n)` backward 3-pointer merge in `MergeSortedArray.java`; `main` tests added; line 11 `nums1[k] = nums1[i]` fixed on request) | Why `while (j >= 0)` is needed; run/LC 88 submit; blank-editor recall |
 | P1-Q14 Group Anagrams (LC 49) | 🔴 | Skipped on request (marked 🔴; revisit alongside `HashMap`) | `HashMap` grouping & implementation |
+| P1-Q15 Longest Consecutive (LC 128) | 🟡 | Brute-force `contains` streak search in `LongestConsecutive.java`; fixed mechanical syntax (moved `contains` inside class + added `static`) | Streak-start check & `HashSet` `O(n)` optimization; `main`/run; recall |
 
 Q7 contract in IDE: non-negative integers, return -1 if no distinct second largest. Chat introduced signed integers and Integer.MIN_VALUE; do not conflate these contracts. For a signed generalization, a sentinel may collide with a legitimate value; use an explicit found state or another unambiguous contract when teaching that extension. Q7 null/short guard was added according to log; all-equal handling remained pending. Q8 requires non-decreasing order, including duplicates; empty/single arrays are sorted.
 
@@ -141,11 +142,12 @@ Q7 contract in IDE: non-negative integers, return -1 if no distinct second large
   - Q11 Product Except Self (LC 238): Clean `O(n^2)` brute force in `ProductExceptSelf.java`; moved on before `O(n)` prefix/suffix optimization.
   - Q12 Rotate Array (LC 189): Clean `O(n * k)` single-step right rotation with `k = k % n` in `RotateArray.java` (`main` tests added).
   - Q13 Merge Sorted Array (LC 88): Proposed zero-filter + sort (clarified real-`0` trap); implemented `O(m+n)` backward 3-pointer merge in `MergeSortedArray.java`; `main` tests added and line 11 fixed to `nums1[k] = nums1[i]` on request.
-  - Q14 Group Anagrams (LC 49) & Phase 0 Q17 Insertion Sort marked 🔴 (skipped/deferred on request). Execution: not verified.
-- **Next action:** Continue with Phase 1 — Q15 Longest Consecutive Sequence (LeetCode 128) — or revisit `O(n)` optimizations and `HashMap` problems when ready.
+  - Q14 Group Anagrams (LC 49) & Phase 0 Q17 Insertion Sort marked 🔴 (skipped/deferred on request).
+  - Q15 Longest Consecutive Sequence (LC 128): Brute-force `contains` streak search in `LongestConsecutive.java`; fixed mechanical syntax (moved `contains` inside class + added `static`). Execution: not verified.
+- **Next action:** Answer streak-start optimization check on Q15 (or move to Phase 1 — Q16 3Sum (LeetCode 15)), and revisit `O(n)` optimizations / `HashMap` problems when ready.
 
 ### Next session
-Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (from Q7–Q15, P1-Q01–Q13) or quick `while (j >= 0)` check on Q13. Reattempt Q11 (`O(n)`), Q12 (`HashMap` or `int[26]`), Q14, Q16–Q17, P1-Q11/Q12 (`O(n)`), and P1-Q14 (`Group Anagrams`) when ready. If the learner wants to proceed with Phase 1, continue from Phase 1 Q15+.
+Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (from Q7–Q15, P1-Q01–Q15) or Q15 streak-start check. Reattempt Q11 (`O(n)`), Q12 (`HashMap` or `int[26]`), Q14, Q16–Q17, P1-Q11/Q12/Q15 (`O(n)`), and P1-Q14 (`Group Anagrams`) when ready. If the learner wants to proceed with Phase 1, continue from Phase 1 Q16+.
 
 ### Earlier learner-specific observations
 These are observations from the conversation, not a comprehensive assessment of ability.
@@ -208,7 +210,7 @@ Status markers: `🟢` = done & verified (no missing edge cases) · `🟡` = att
 - [ ] 🟡 12. Rotate Array *(LeetCode 189)*
 - [ ] 🟡 13. Merge Sorted Array *(LeetCode 88)*
 - [ ] 🔴 14. Group Anagrams *(LeetCode 49)*
-- [ ] 15. Longest Consecutive Sequence *(LeetCode 128)*
+- [ ] 🟡 15. Longest Consecutive Sequence *(LeetCode 128)*
 - [ ] 16. 3Sum *(LeetCode 15)*
 - [ ] 17. Container With Most Water *(LeetCode 11)*
 - [ ] 18. Merge Intervals *(LeetCode 56)*
