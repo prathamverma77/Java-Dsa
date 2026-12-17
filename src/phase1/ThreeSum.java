@@ -37,4 +37,18 @@ public class ThreeSum {
         return result;
 
     }
+
+    public static void main(String[] args) {
+        int[][] tests = {
+            {-1, 0, 1, 2, -1, -4},
+            {0, 1, 1},
+            {0, 0, 0},
+            {-2, 0, 0, 2, 2},
+            {}
+        };
+
+        for (int[] test : tests) {
+            System.out.println(threeSum(test));
+        }
+    }
 }
