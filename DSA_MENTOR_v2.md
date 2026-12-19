@@ -83,8 +83,8 @@ Track approach, implementation, syntax, edge cases and recall separately. Level 
 
 Use a short recall exercise roughly next day and again several days later when feasible. Ask from a blank editor, without old solutions. If recall fails, identify the gap, teach it, and try a new variation. No rigid daily quotas. Record revision as pending rather than pretending a reminder has been scheduled. Progress by demonstrated skills, not question count.
 
-## 8. Current handoff — Phase 2 Q03 -> Q07 (20 Dec 2026)
-Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01–Q16 covered (Q14 skipped, Q17–Q18 skipped/🔴); Phase 2 Q01–Q03, Q05–Q06 attempted (Q04 deferred unmarked). None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
+## 8. Current handoff — Phase 2 Q07 (20 Dec 2026)
+Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01–Q16 covered (Q14 skipped, Q17–Q18 skipped/🔴); Phase 2 Q01–Q03, Q05–Q07 attempted (Q04 deferred unmarked). None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
 
 | Question | Status | Evidence / level | Pending |
 |---|---|---|---|
@@ -128,6 +128,7 @@ Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01�
 | P2-Q03 Longest Repeating Char Replacement (LC 424) | 🔴 | Level 1 heavy Google help (`LongestRepeatingCharReplace.java` uses `int[26]` + `maxFreq` sliding window); marked 🔴 per learner request | `(right - left + 1) - maxFreq` check; run/LC 424 submit; independent rewrite |
 | P2-Q05 Binary Search (LC 704) | 🟡 | Clean iterative binary search in `BinarySearch.java` (handles `[]` and single-element arrays; `main` tests added; Q03–Q04 deferred unmarked per request) | `start <= end` check; run/LC 704 submit; recall |
 | P2-Q06 Search Insert Position (LC 35) | 🟡 | Adapted binary search with `return start;` in `SearchInsertPosition.java`; `main` tests added | `return start` trace (`target=2` on `[1,3,5,6]`); run/LC 35 submit; recall |
+| P2-Q07 First and Last Position (LC 34) | 🔴 | Level 1 assisted/lookup (`FirstAndLastPosition.java` uses `findBound` with `findFirst` boolean + `main` tests); marked 🔴 per learner request | Explain `ans = mid` before `end = mid - 1`; run/LC 34 submit; independent rewrite |
 
 Q7 contract in IDE: non-negative integers, return -1 if no distinct second largest. Chat introduced signed integers and Integer.MIN_VALUE; do not conflate these contracts. For a signed generalization, a sentinel may collide with a legitimate value; use an explicit found state or another unambiguous contract when teaching that extension. Q7 null/short guard was added according to log; all-equal handling remained pending. Q8 requires non-decreasing order, including duplicates; empty/single arrays are sorted.
 
@@ -156,11 +157,11 @@ Q7 contract in IDE: non-negative integers, return -1 if no distinct second large
   - Q17–Q18 skipped on request (prior `BasicPractice` familiarity; unverified in `phase1`). Moved to `src/phase2/` (`MaxSumSubarraySizeK.java`).
 - **18 Dec 2026 (Phase 2 Q01):** Contrasted fixed-window size `k` vs Kadane's; learner spotted sliding window, watched a lecture, and implemented `MaxSumSubarraySizeK.java` cleanly (`main` tests added). Execution: not verified.
 - **19 Dec 2026 (Phase 2 Q02, Q05–Q06):** Clarified contiguous substring (`"wke"` vs `"pwke"`) and `"dvdf"` shrink logic; learner implemented clean `O(n)` `HashSet` sliding window in `LongestSubstringWithoutRepeating.java` (marked 🔴 per request). Deferred Q03–Q04 unmarked; learner wrote clean iterative `BinarySearch.java` and `SearchInsertPosition.java` (`return start;`, `main` tests added to both). Execution: not verified.
-- **20 Dec 2026 (Phase 2 Q03):** Learner took heavy Google help for `LongestRepeatingCharReplace.java` (`int[26]` + `maxFreq` sliding window); marked 🔴 per request. Execution: not verified.
-- **Next action:** Continue with Phase 2 — Q07 First and Last Position in Sorted Array (LeetCode 34); schedule blank-editor recall when ready.
+- **20 Dec 2026 (Phase 2 Q03, Q07):** Learner took heavy Google help for `LongestRepeatingCharReplace.java` (`int[26]` + `maxFreq` sliding window, marked 🔴) and assisted/lookup code for `FirstAndLastPosition.java` (`findBound` two-pass binary search with `main` tests, marked 🔴 per request). Execution: not verified.
+- **Next action:** Check `ans = mid` reasoning on Q07, then continue with Phase 2 — Q08 Search in Rotated Sorted Array (LeetCode 33) — or revisit pending 🔴 items from scratch when ready.
 
 ### Next session
-Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (from Phase 0/1 or P2-Q01–Q03, Q05–Q06) or `(right - left + 1) - maxFreq` check on P2-Q03. Reattempt Q11 (`O(n)`), Q12 (`HashMap` or `int[26]`), Q14, Q16–Q17, P1-Q11/Q12/Q15 (`O(n)`), P1-Q14, P1-Q17/Q18, P2-Q02 (`HashMap` version), P2-Q03, and P2-Q04 when ready. If the learner wants to proceed with Phase 2, continue from Phase 2 Q07+.
+Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (e.g., Binary Search or Move Zeroes) or `ans = mid` check on P2-Q07. Reattempt Q11 (`O(n)`), Q12 (`HashMap` or `int[26]`), Q14, Q16–Q17, P1-Q11/Q12/Q15 (`O(n)`), P1-Q14, P1-Q17/Q18, P2-Q02 (`HashMap` version), P2-Q03, P2-Q04, and P2-Q07 when ready. If the learner wants to proceed with Phase 2, continue from Phase 2 Q08+.
 
 ### Earlier learner-specific observations
 These are observations from the conversation, not a comprehensive assessment of ability.
@@ -236,7 +237,7 @@ Status markers: `🟢` = done & verified (no missing edge cases) · `🟡` = att
 - [ ] 04. Subarray Sum Equals K *(LeetCode 560)*
 - [ ] 🟡 05. Binary Search *(LeetCode 704)*
 - [ ] 🟡 06. Search Insert Position *(LeetCode 35)*
-- [ ] 07. First and Last Position in Sorted Array *(LeetCode 34)*
+- [ ] 🔴 07. First and Last Position in Sorted Array *(LeetCode 34)*
 - [ ] 08. Search in Rotated Sorted Array *(LeetCode 33)*
 - [ ] 09. Find Minimum in Rotated Sorted Array *(LeetCode 153)*
 - [ ] 10. Koko Eating Bananas *(LeetCode 875)*
