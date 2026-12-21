@@ -83,8 +83,8 @@ Track approach, implementation, syntax, edge cases and recall separately. Level 
 
 Use a short recall exercise roughly next day and again several days later when feasible. Ask from a blank editor, without old solutions. If recall fails, identify the gap, teach it, and try a new variation. No rigid daily quotas. Record revision as pending rather than pretending a reminder has been scheduled. Progress by demonstrated skills, not question count.
 
-## 8. Current handoff — Phase 2 Q09 (20 Dec 2026)
-Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01–Q16 covered (Q14 skipped, Q17–Q18 skipped/🔴); Phase 2 Q01–Q03, Q05–Q09 attempted (Q04 deferred unmarked). None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
+## 8. Current handoff — Phase 2 Q10 (22 Dec 2026)
+Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01–Q16 covered (Q14 skipped, Q17–Q18 skipped/🔴); Phase 2 Q01–Q03, Q05–Q10 attempted (Q04 deferred unmarked). None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
 
 | Question | Status | Evidence / level | Pending |
 |---|---|---|---|
@@ -131,6 +131,7 @@ Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01�
 | P2-Q07 First and Last Position (LC 34) | 🔴 | Level 1 assisted/lookup (`FirstAndLastPosition.java` uses `findBound` with `findFirst` boolean + `main` tests); marked 🔴 per learner request | Explain `ans = mid` before `end = mid - 1`; run/LC 34 submit; independent rewrite |
 | P2-Q08 Search Rotated Sorted (LC 33) | 🟡 | Level 1/2 assisted (`SearchInRotatedSortedArray.java` `O(log n)` sorted-half binary search; fixed empty `{}` on `search(...)`; `main` tests added) | Explain `nums[start] <= nums[mid]`; run/LC 33 submit; recall |
 | P2-Q09 Find Min Rotated (LC 153) | 🟡 | Level 1 assisted (`FindMinRotated.java` `O(log n)` `nums[mid] > nums[end]` binary search + `main` tests) | Explain `end = mid` vs `mid - 1`; run/LC 153 submit; recall |
+| P2-Q10 Koko Eating Bananas (LC 875) | 🟡 | Level 1/2 assisted (`KokoEatingBananas.java` binary search on speed `1..max(piles)` with `(pile + mid - 1) / mid` + `main` tests) | Explain `(pile + mid - 1) / mid` ceiling math; run/LC 875 submit; recall |
 
 Q7 contract in IDE: non-negative integers, return -1 if no distinct second largest. Chat introduced signed integers and Integer.MIN_VALUE; do not conflate these contracts. For a signed generalization, a sentinel may collide with a legitimate value; use an explicit found state or another unambiguous contract when teaching that extension. Q7 null/short guard was added according to log; all-equal handling remained pending. Q8 requires non-decreasing order, including duplicates; empty/single arrays are sorted.
 
@@ -160,10 +161,11 @@ Q7 contract in IDE: non-negative integers, return -1 if no distinct second large
 - **18 Dec 2026 (Phase 2 Q01):** Contrasted fixed-window size `k` vs Kadane's; learner spotted sliding window, watched a lecture, and implemented `MaxSumSubarraySizeK.java` cleanly (`main` tests added). Execution: not verified.
 - **19 Dec 2026 (Phase 2 Q02, Q05–Q06):** Clarified contiguous substring (`"wke"` vs `"pwke"`) and `"dvdf"` shrink logic; learner implemented clean `O(n)` `HashSet` sliding window in `LongestSubstringWithoutRepeating.java` (marked 🔴 per request). Deferred Q03–Q04 unmarked; learner wrote clean iterative `BinarySearch.java` and `SearchInsertPosition.java` (`return start;`, `main` tests added to both). Execution: not verified.
 - **20 Dec 2026 (Phase 2 Q03, Q07–Q09):** Learner took heavy Google help for `LongestRepeatingCharReplace.java` (`int[26]` + `maxFreq` sliding window, marked 🔴) and assisted/lookup code for `FirstAndLastPosition.java` (`findBound` two-pass binary search with `main` tests, marked 🔴 per request). For `SearchInRotatedSortedArray.java`, fixed empty `{}` brace on `search(...)` line 4 (`main` tests added). For `FindMinRotated.java`, implemented `O(log n)` `nums[mid] > nums[end]` binary search (`main` tests added). Execution: not verified.
-- **Next action:** Check `end = mid` reasoning on Q09, then continue with Phase 2 — Q10 Koko Eating Bananas (LeetCode 875) — or revisit pending 🔴 items from scratch when ready.
+- **22 Dec 2026 (Phase 2 Q10):** Implemented binary search on answer (`1..max(piles)`) in `KokoEatingBananas.java` using `(pile + mid - 1) / mid` and early `break` (`main` tests added). Execution: not verified.
+- **Next action:** Check `(pile + mid - 1) / mid` ceiling-division check on Q10, then continue with Phase 2 — Q11 Factorial using recursion — or revisit pending 🔴 items from scratch when ready.
 
 ### Next session
-Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (e.g., Binary Search or Move Zeroes) or `end = mid` check on P2-Q09. Reattempt Q11 (`O(n)`), Q12 (`HashMap` or `int[26]`), Q14, Q16–Q17, P1-Q11/Q12/Q15 (`O(n)`), P1-Q14, P1-Q17/Q18, P2-Q02 (`HashMap` version), P2-Q03, P2-Q04, and P2-Q07–Q09 when ready. If the learner wants to proceed with Phase 2, continue from Phase 2 Q10+.
+Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (e.g., Binary Search or Move Zeroes) or `(pile + mid - 1) / mid` check on P2-Q10. Reattempt Q11 (`O(n)`), Q12 (`HashMap` or `int[26]`), Q14, Q16–Q17, P1-Q11/Q12/Q15 (`O(n)`), P1-Q14, P1-Q17/Q18, P2-Q02 (`HashMap` version), P2-Q03, P2-Q04, and P2-Q07–Q10 when ready. If the learner wants to proceed with Phase 2, continue from Phase 2 Q11+.
 
 ### Earlier learner-specific observations
 These are observations from the conversation, not a comprehensive assessment of ability.
@@ -242,7 +244,7 @@ Status markers: `🟢` = done & verified (no missing edge cases) · `🟡` = att
 - [ ] 🔴 07. First and Last Position in Sorted Array *(LeetCode 34)*
 - [ ] 🟡 08. Search in Rotated Sorted Array *(LeetCode 33)*
 - [ ] 🟡 09. Find Minimum in Rotated Sorted Array *(LeetCode 153)*
-- [ ] 10. Koko Eating Bananas *(LeetCode 875)*
+- [ ] 🟡 10. Koko Eating Bananas *(LeetCode 875)*
 - [ ] 11. Factorial using recursion *(Not on LeetCode)*
 - [ ] 12. Fibonacci using recursion *(LeetCode 509)*
 - [ ] 13. Reverse an array using recursion *(Not on LeetCode)*
