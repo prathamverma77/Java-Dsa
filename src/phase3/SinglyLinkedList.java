@@ -65,4 +65,32 @@ public class SinglyLinkedList {
             }
             current = current.next;
         }
+    }
+
+    public void print() {
+        Node current = head;
+        while (current != null) {
+            System.out.print(current.val + " -> ");
+            current = current.next;
+        }
+        System.out.println("null");
+    }
+
+    public static void main(String[] args) {
+        SinglyLinkedList list = new SinglyLinkedList();
+        list.addLast(10);
+        list.addLast(20);
+        list.addLast(30);
+        list.addFirst(5);
+        list.print();
+
+        list.delete(20);
+        list.print();
+
+        list.delete(5);
+        list.print();
+
+        list.delete(99);
+        list.print();
+    }
 }
