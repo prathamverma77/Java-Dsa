@@ -83,8 +83,8 @@ Track approach, implementation, syntax, edge cases and recall separately. Level 
 
 Use a short recall exercise roughly next day and again several days later when feasible. Ask from a blank editor, without old solutions. If recall fails, identify the gap, teach it, and try a new variation. No rigid daily quotas. Record revision as pending rather than pretending a reminder has been scheduled. Progress by demonstrated skills, not question count.
 
-## 8. Current handoff — Starting Phase 3 Q01 (23 Dec 2026)
-Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01–Q16 covered (Q14 skipped, Q17–Q18 skipped/🔴); Phase 2 Q01–Q03, Q05–Q12 attempted (Q04, Q13–Q15 deferred/🔴). Starting Phase 3 Q01. None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
+## 8. Current handoff — Phase 3 Q01 (25 Dec 2026)
+Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01–Q16 covered (Q14 skipped, Q17–Q18 skipped/🔴); Phase 2 Q01–Q03, Q05–Q12 attempted (Q04, Q13–Q15 deferred/🔴); Phase 3 Q01 attempted. None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
 
 | Question | Status | Evidence / level | Pending |
 |---|---|---|---|
@@ -135,6 +135,7 @@ Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01�
 | P2-Q11 Factorial recursion | 🟡 | Level 3 independent recursive implementation (`if (n <= 1) return 1;` + `n * factorial(n - 1)` in `FactorialRecursion.java`; `main` tests added) | Base-case omission check; run verification; delayed recall |
 | P2-Q12 Fibonacci recursion (LC 509) | 🟡 | Level 3 independent recursive implementation (`if (n <= 1) return n;` + `fib(n-1) + fib(n-2)` in `FibonacciRecursion.java`; `main` tests added) | Run/LC 509 submit; delayed recall |
 | P2-Q04, Q13–Q15 | 🔴 | Deferred on request to start Phase 3 (`Subarray Sum Equals K`, `Reverse array recursion`, `Merge Sort`, `Quick Sort`) | Revisit and implement from scratch |
+| P3-Q01 Singly Linked List (LC 707) | 🟡 | Level 1 assisted (`SinglyLinkedList.java` `Node`, `addFirst`, `addLast`, `delete`; fixed missing closing `}` and added `print()` + `main` tests on request) | `addFirst` pointer-order check; run verification; blank-editor recall |
 
 Q7 contract in IDE: non-negative integers, return -1 if no distinct second largest. Chat introduced signed integers and Integer.MIN_VALUE; do not conflate these contracts. For a signed generalization, a sentinel may collide with a legitimate value; use an explicit found state or another unambiguous contract when teaching that extension. Q7 null/short guard was added according to log; all-equal handling remained pending. Q8 requires non-decreasing order, including duplicates; empty/single arrays are sorted.
 
@@ -166,10 +167,11 @@ Q7 contract in IDE: non-negative integers, return -1 if no distinct second large
 - **20 Dec 2026 (Phase 2 Q03, Q07–Q09):** Learner took heavy Google help for `LongestRepeatingCharReplace.java` (`int[26]` + `maxFreq` sliding window, marked 🔴) and assisted/lookup code for `FirstAndLastPosition.java` (`findBound` two-pass binary search with `main` tests, marked 🔴 per request). For `SearchInRotatedSortedArray.java`, fixed empty `{}` brace on `search(...)` line 4 (`main` tests added). For `FindMinRotated.java`, implemented `O(log n)` `nums[mid] > nums[end]` binary search (`main` tests added). Execution: not verified.
 - **22 Dec 2026 (Phase 2 Q10):** Implemented binary search on answer (`1..max(piles)`) in `KokoEatingBananas.java` using `(pile + mid - 1) / mid` and early `break` (`main` tests added). Execution: not verified.
 - **23 Dec 2026 (Phase 2 Q11–Q12 -> Phase 3):** Independently implemented recursive `FactorialRecursion.java` (`n <= 1` base case + `n * factorial(n - 1)`) and `FibonacciRecursion.java` (`n <= 1` returning `n` + `fib(n-1) + fib(n-2)`), `main` tests added to both. Marked remaining Phase 2 items (`04`, `13`, `14`, `15`) 🔴 to begin Phase 3. Execution: not verified.
-- **Next action:** Start Phase 3 — Q01 Implement a singly linked list (`src/phase3/SinglyLinkedList.java`).
+- **25 Dec 2026 (Phase 3 Q01):** Implemented `Node`, `addFirst`, `addLast`, and `delete` in `SinglyLinkedList.java` (assisted); mentor fixed missing class closing `}` and added `print()` + `main` tests on request. Execution: not verified.
+- **Next action:** Check `addFirst` pointer-order reasoning on P3-Q01, then continue with Phase 3 — Q02 Find Middle of Linked List (LeetCode 876) — or revisit pending 🔴 items when ready.
 
 ### Next session
-Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (e.g., Binary Search or Move Zeroes) or base-case check on P2-Q11. Reattempt Phase 0–2 pending/🔴 items (`Q11`, `Q12`, `Q14`, `Q16–Q17`, `P1-Q11/Q12/Q14/Q15/Q17/Q18`, `P2-Q02–Q04`, `P2-Q07–Q10`, `P2-Q13–Q15`) when ready. If the learner wants to proceed with Phase 3, continue from Phase 3 Q01+.
+Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (e.g., Binary Search or Singly Linked List `addFirst`/`delete`) or `addFirst` pointer-order check on P3-Q01. Reattempt Phase 0–2 pending/🔴 items (`Q11`, `Q12`, `Q14`, `Q16–Q17`, `P1-Q11/Q12/Q14/Q15/Q17/Q18`, `P2-Q02–Q04`, `P2-Q07–Q10`, `P2-Q13–Q15`) when ready. If the learner wants to proceed with Phase 3, continue from Phase 3 Q02+.
 
 ### Earlier learner-specific observations
 These are observations from the conversation, not a comprehensive assessment of ability.
@@ -257,7 +259,7 @@ Status markers: `🟢` = done & verified (no missing edge cases) · `🟡` = att
 
 ### Phase 3 — Essential data structures
 
-- [ ] 01. Implement a singly linked list *(LeetCode 707: Design Linked List)*
+- [ ] 🟡 01. Implement a singly linked list *(LeetCode 707: Design Linked List)*
 - [ ] 02. Find Middle of Linked List *(LeetCode 876)*
 - [ ] 03. Reverse Linked List — iterative *(LeetCode 206)*
 - [ ] 04. Reverse Linked List — recursive *(LeetCode 206)*
