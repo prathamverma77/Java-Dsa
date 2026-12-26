@@ -32,4 +32,30 @@ public class MergeTwoSortedLists {
         }
         return dummy.next;
     }
+
+    private static ListNode buildList(int... vals) {
+        if (vals.length == 0) return null;
+        ListNode head = new ListNode(vals[0]);
+        ListNode curr = head;
+        for (int i = 1; i < vals.length; i++) {
+            curr.next = new ListNode(vals[i]);
+            curr = curr.next;
+        }
+        return head;
+    }
+
+    private static void printList(ListNode head) {
+        ListNode curr = head;
+        while (curr != null) {
+            System.out.print(curr.val + " -> ");
+            curr = curr.next;
+        }
+        System.out.println("null");
+    }
+
+    public static void main(String[] args) {
+        printList(mergeTwoLists(buildList(1, 2, 4), buildList(1, 3, 4)));
+        printList(mergeTwoLists(buildList(), buildList(0)));
+        printList(mergeTwoLists(buildList(), buildList()));
+    }
 }
