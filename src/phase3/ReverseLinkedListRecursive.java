@@ -22,4 +22,30 @@ public class ReverseLinkedListRecursive {
 
         return newHead;
     }
+
+    private static ListNode buildList(int... vals) {
+        if (vals.length == 0) return null;
+        ListNode head = new ListNode(vals[0]);
+        ListNode curr = head;
+        for (int i = 1; i < vals.length; i++) {
+            curr.next = new ListNode(vals[i]);
+            curr = curr.next;
+        }
+        return head;
+    }
+
+    private static void printList(ListNode head) {
+        ListNode curr = head;
+        while (curr != null) {
+            System.out.print(curr.val + " -> ");
+            curr = curr.next;
+        }
+        System.out.println("null");
+    }
+
+    public static void main(String[] args) {
+        printList(reverseList(buildList(1, 2, 3, 4)));
+        printList(reverseList(buildList(1)));
+        printList(reverseList(buildList()));
+    }
 }
