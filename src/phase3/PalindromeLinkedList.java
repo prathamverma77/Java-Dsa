@@ -38,4 +38,23 @@ public class PalindromeLinkedList {
         }
         return true;
     }
+
+    private static ListNode buildList(int... vals) {
+        if (vals.length == 0) return null;
+        ListNode head = new ListNode(vals[0]);
+        ListNode curr = head;
+        for (int i = 1; i < vals.length; i++) {
+            curr.next = new ListNode(vals[i]);
+            curr = curr.next;
+        }
+        return head;
+    }
+
+    public static void main(String[] args) {
+        System.out.println(isPalindrome(buildList(1, 2, 2, 1)));
+        System.out.println(isPalindrome(buildList(1, 2, 3, 2, 1)));
+        System.out.println(isPalindrome(buildList(1, 2)));
+        System.out.println(isPalindrome(buildList(1)));
+        System.out.println(isPalindrome(buildList()));
+    }
 }
