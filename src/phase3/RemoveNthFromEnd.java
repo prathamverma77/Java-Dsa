@@ -32,4 +32,30 @@ public class RemoveNthFromEnd {
         // 5. Return real head
         return dummy.next;
     }
+
+    private static ListNode buildList(int... vals) {
+        if (vals.length == 0) return null;
+        ListNode head = new ListNode(vals[0]);
+        ListNode curr = head;
+        for (int i = 1; i < vals.length; i++) {
+            curr.next = new ListNode(vals[i]);
+            curr = curr.next;
+        }
+        return head;
+    }
+
+    private static void printList(ListNode head) {
+        ListNode curr = head;
+        while (curr != null) {
+            System.out.print(curr.val + " -> ");
+            curr = curr.next;
+        }
+        System.out.println("null");
+    }
+
+    public static void main(String[] args) {
+        printList(removeNthFromEnd(buildList(1, 2, 3, 4, 5), 2));
+        printList(removeNthFromEnd(buildList(1, 2), 2));
+        printList(removeNthFromEnd(buildList(1), 1));
+    }
 }
