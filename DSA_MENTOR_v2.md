@@ -83,8 +83,8 @@ Track approach, implementation, syntax, edge cases and recall separately. Level 
 
 Use a short recall exercise roughly next day and again several days later when feasible. Ask from a blank editor, without old solutions. If recall fails, identify the gap, teach it, and try a new variation. No rigid daily quotas. Record revision as pending rather than pretending a reminder has been scheduled. Progress by demonstrated skills, not question count.
 
-## 8. Current handoff — Phase 3 Q08 (28 Dec 2026)
-Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01–Q16 covered (Q14 skipped, Q17–Q18 skipped/🔴); Phase 2 Q01–Q03, Q05–Q12 attempted (Q04, Q13–Q15 deferred/🔴); Phase 3 Q01–Q08 attempted. None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
+## 8. Current handoff — Phase 3 Q09 (28 Dec 2026)
+Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01–Q16 covered (Q14 skipped, Q17–Q18 skipped/🔴); Phase 2 Q01–Q03, Q05–Q12 attempted (Q04, Q13–Q15 deferred/🔴); Phase 3 Q01–Q09 attempted. None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
 
 | Question | Status | Evidence / level | Pending |
 |---|---|---|---|
@@ -143,6 +143,7 @@ Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01�
 | P3-Q06 Linked List Cycle (LC 141) | 🟡 | Clean `O(n)` Floyd slow/fast cycle check in `LinkedListCycle.java` (`main` tests added) | Explain `if (slow == fast)` after move; run/LC 141 submit; recall |
 | P3-Q07 Remove Nth From End (LC 19) | 🟡 | Level 1 assisted/referenced (`RemoveNthFromEnd.java` one-pass `dummy` + `n + 1` gap; `main` tests added) | Explain `n + 1` gap & `dummy`; run/LC 19 submit; blank-editor recall |
 | P3-Q08 Palindrome Linked List (LC 234) | 🟡 | Clean `O(n)` time, `O(1)` space solution combining Q02 middle + Q03 reverse in `PalindromeLinkedList.java` (`main` tests added) | Explain `while (p2 != null)` vs `p1`; run/LC 234 submit; recall |
+| P3-Q09 Reorder List (LC 143) | 🟡 | Clean `O(n)` time, `O(1)` space middle + split + reverse + zip in `ReorderList.java` (`main` tests added) | Explain `slow.next = null` split; run/LC 143 submit; blank-editor recall |
 
 Q7 contract in IDE: non-negative integers, return -1 if no distinct second largest. Chat introduced signed integers and Integer.MIN_VALUE; do not conflate these contracts. For a signed generalization, a sentinel may collide with a legitimate value; use an explicit found state or another unambiguous contract when teaching that extension. Q7 null/short guard was added according to log; all-equal handling remained pending. Q8 requires non-decreasing order, including duplicates; empty/single arrays are sorted.
 
@@ -176,11 +177,11 @@ Q7 contract in IDE: non-negative integers, return -1 if no distinct second large
 - **23 Dec 2026 (Phase 2 Q11–Q12 -> Phase 3):** Independently implemented recursive `FactorialRecursion.java` (`n <= 1` base case + `n * factorial(n - 1)`) and `FibonacciRecursion.java` (`n <= 1` returning `n` + `fib(n-1) + fib(n-2)`), `main` tests added to both. Marked remaining Phase 2 items (`04`, `13`, `14`, `15`) 🔴 to begin Phase 3. Execution: not verified.
 - **25 Dec 2026 (Phase 3 Q01):** Implemented `Node`, `addFirst`, `addLast`, and `delete` in `SinglyLinkedList.java` (assisted); mentor fixed missing class closing `}` and added `print()` + `main` tests on request. Execution: not verified.
 - **27 Dec 2026 (Phase 3 Q02–Q07):** Implemented `O(n)` slow/fast pointers in `MiddleOfLinkedList.java` (`main` tests added), `O(n)` iterative `prev`/`curr`/`next` reversal in `ReverseLinkedListIterative.java` (`main` tests added), recursive `ReverseLinkedListRecursive.java` (`main` tests added), `O(m + n)` dummy-node `MergeTwoSortedLists.java` (`main` tests added), `O(n)` Floyd cycle detection in `LinkedListCycle.java` (`main` tests added), and one-pass `dummy` + `n + 1` gap `RemoveNthFromEnd.java` (assisted, `main` tests added). Execution: not verified.
-- **28 Dec 2026 (Phase 3 Q08):** Combined Q02 middle + Q03 iterative reverse into clean `O(n)` time, `O(1)` space `PalindromeLinkedList.java` (`main` tests added). Execution: not verified.
-- **Next action:** Check `while (p2 != null)` reasoning on P3-Q08, then continue with Phase 3 — Q09 Reorder List (LeetCode 143) — or revisit pending 🔴 items when ready.
+- **28 Dec 2026 (Phase 3 Q08–Q09):** Combined Q02 middle + Q03 iterative reverse into clean `O(n)` time, `O(1)` space `PalindromeLinkedList.java` (`main` tests added) and implemented `O(n)` middle + split + reverse + zip in `ReorderList.java` (`main` tests added). Execution: not verified.
+- **Next action:** Check `slow.next = null` split reasoning on P3-Q09, then continue with Phase 3 — Q10 Implement Stack and Queue — or revisit pending 🔴 items when ready.
 
 ### Next session
-Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (e.g., Binary Search or Reverse Linked List iterative) or `while (p2 != null)` check on P3-Q08. Reattempt Phase 0–2 pending/🔴 items (`Q11`, `Q12`, `Q14`, `Q16–Q17`, `P1-Q11/Q12/Q14/Q15/Q17/Q18`, `P2-Q02–Q04`, `P2-Q07–Q10`, `P2-Q13–Q15`) when ready. If the learner wants to proceed with Phase 3, continue from Phase 3 Q09+.
+Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (e.g., Binary Search or Reverse Linked List iterative) or `slow.next = null` check on P3-Q09. Reattempt Phase 0–2 pending/🔴 items (`Q11`, `Q12`, `Q14`, `Q16–Q17`, `P1-Q11/Q12/Q14/Q15/Q17/Q18`, `P2-Q02–Q04`, `P2-Q07–Q10`, `P2-Q13–Q15`) when ready. If the learner wants to proceed with Phase 3, continue from Phase 3 Q10+.
 
 ### Earlier learner-specific observations
 These are observations from the conversation, not a comprehensive assessment of ability.
@@ -276,7 +277,7 @@ Status markers: `🟢` = done & verified (no missing edge cases) · `🟡` = att
 - [ ] 🟡 06. Linked List Cycle *(LeetCode 141)*
 - [ ] 🟡 07. Remove Nth Node From End *(LeetCode 19)*
 - [ ] 🟡 08. Palindrome Linked List *(LeetCode 234)*
-- [ ] 09. Reorder List *(LeetCode 143)*
+- [ ] 🟡 09. Reorder List *(LeetCode 143)*
 - [ ] 10. Implement Stack and Queue *(Not on LeetCode as one combined problem)*
 - [ ] 11. Valid Parentheses *(LeetCode 20)*
 - [ ] 12. Min Stack *(LeetCode 155)*
