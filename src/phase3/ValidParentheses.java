@@ -27,4 +27,11 @@ public class ValidParentheses {
         // All opening brackets must be closed
         return top == -1;
     }
+
+    public static void main(String[] args) {
+        String[] tests = {"()[]{}", "{[]}", "(]", "([)]", "((", ")", ""};
+        for (String test : tests) {
+            System.out.println("\"" + test + "\" -> " + isValid(test));
+        }
+    }
 }
