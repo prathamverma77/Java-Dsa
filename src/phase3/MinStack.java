@@ -39,14 +39,19 @@ public class MinStack {
 
     // ---------- Test ----------
     public static void main(String[] args) {
-        MinStack minStack = new MinStack();
-        minStack.push(-2);
-        minStack.push(0);
-        minStack.push(-3);
+        MinStack ms = new MinStack();
+        ms.push(-2);
+        ms.push(0);
+        ms.push(-3);
+        System.out.println(ms.getMin());
+        ms.pop();
+        System.out.println(ms.top());
+        System.out.println(ms.getMin());
 
-        System.out.println(minStack.getMin()); // -3
-        minStack.pop();
-        System.out.println(minStack.top());    // 0
-        System.out.println(minStack.getMin()); // -2
+        MinStack dup = new MinStack();
+        dup.push(2);
+        dup.push(2);
+        dup.pop();
+        System.out.println(dup.getMin());
     }
 }
