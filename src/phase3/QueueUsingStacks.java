@@ -7,3 +7,5 @@ class QueueUsingStacks {
     public int peek() { return 0; }
     public boolean empty() { return false; }
 }
+
+//will do it soon
