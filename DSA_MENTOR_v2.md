@@ -83,8 +83,8 @@ Track approach, implementation, syntax, edge cases and recall separately. Level 
 
 Use a short recall exercise roughly next day and again several days later when feasible. Ask from a blank editor, without old solutions. If recall fails, identify the gap, teach it, and try a new variation. No rigid daily quotas. Record revision as pending rather than pretending a reminder has been scheduled. Progress by demonstrated skills, not question count.
 
-## 8. Current handoff — Phase 3 Q11 (29 Dec 2026)
-Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01–Q16 covered (Q14 skipped, Q17–Q18 skipped/🔴); Phase 2 Q01–Q03, Q05–Q12 attempted (Q04, Q13–Q15 deferred/🔴); Phase 3 Q01–Q11 attempted. None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
+## 8. Current handoff — Phase 3 Q12 (29 Dec 2026)
+Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01–Q16 covered (Q14 skipped, Q17–Q18 skipped/🔴); Phase 2 Q01–Q03, Q05–Q12 attempted (Q04, Q13–Q15 deferred/🔴); Phase 3 Q01–Q12 attempted. None verified as mastered by delayed recall. No terminal or IDE test execution output was reported/verified in this session (code reviewed by inspection).
 
 | Question | Status | Evidence / level | Pending |
 |---|---|---|---|
@@ -146,6 +146,7 @@ Phase 0 Q1–Q15 attempted (Q12 skipped, Q16–Q17 deferred/🔴); Phase 1 Q01�
 | P3-Q09 Reorder List (LC 143) | 🟡 | Clean `O(n)` time, `O(1)` space middle + split + reverse + zip in `ReorderList.java` (`main` tests added) | Explain `slow.next = null` split; run/LC 143 submit; blank-editor recall |
 | P3-Q10 Stack and Queue | 🟡 | Level 1 assisted/referenced (`StackAndQueue.java`: array `MyStack` + circular-array `MyQueue` with `main` tests; `MyStack.push` lacks full-capacity guard) | Explain `(rear + 1) % arr.length` wrap; add stack-full guard; run/recall |
 | P3-Q11 Valid Parentheses (LC 20) | 🟡 | Clean `O(n)` array-stack (`char[]` + `top = -1`) implementation in `ValidParentheses.java` (`main` tests added) | Explain `return top == -1` on `"(("`; run/LC 20 submit; blank-editor recall |
+| P3-Q12 Min Stack (LC 155) | 🔴 | Level 1 assisted (`MinStack.java` uses two `ArrayList`s in lockstep for `O(1)` `getMin`; `main` tests added); marked 🔴 per learner request | Explain `else` duplicate-min push; run/LC 155 submit; independent rewrite |
 
 Q7 contract in IDE: non-negative integers, return -1 if no distinct second largest. Chat introduced signed integers and Integer.MIN_VALUE; do not conflate these contracts. For a signed generalization, a sentinel may collide with a legitimate value; use an explicit found state or another unambiguous contract when teaching that extension. Q7 null/short guard was added according to log; all-equal handling remained pending. Q8 requires non-decreasing order, including duplicates; empty/single arrays are sorted.
 
@@ -181,10 +182,11 @@ Q7 contract in IDE: non-negative integers, return -1 if no distinct second large
 - **27 Dec 2026 (Phase 3 Q02–Q07):** Implemented `O(n)` slow/fast pointers in `MiddleOfLinkedList.java` (`main` tests added), `O(n)` iterative `prev`/`curr`/`next` reversal in `ReverseLinkedListIterative.java` (`main` tests added), recursive `ReverseLinkedListRecursive.java` (`main` tests added), `O(m + n)` dummy-node `MergeTwoSortedLists.java` (`main` tests added), `O(n)` Floyd cycle detection in `LinkedListCycle.java` (`main` tests added), and one-pass `dummy` + `n + 1` gap `RemoveNthFromEnd.java` (assisted, `main` tests added). Execution: not verified.
 - **28 Dec 2026 (Phase 3 Q08–Q10):** Combined Q02 middle + Q03 iterative reverse into clean `O(n)` time, `O(1)` space `PalindromeLinkedList.java` (`main` tests added), implemented `O(n)` middle + split + reverse + zip in `ReorderList.java` (`main` tests added), and added array-based `MyStack` + circular-array `MyQueue` in `StackAndQueue.java` (assisted, `main` included; `MyStack.push` lacks full guard). Execution: not verified.
 - **29 Dec 2026 (Phase 3 Q11):** Implemented `O(n)` `char[]` + `top = -1` stack cleanly in `ValidParentheses.java` (`main` tests added). Execution: not verified.
-- **Next action:** Check `return top == -1` reasoning on P3-Q11, then continue with Phase 3 — Q12 Min Stack (LeetCode 155) — or revisit pending 🔴 items when ready.
+- **29 Dec 2026 (Phase 3 Q12):** Implemented `MinStack.java` (two `ArrayList`s in lockstep, `main` tests added) with external help; marked 🔴 per learner request. Execution: not verified.
+- **Next action:** Check why `else` pushes the old min again in `MinStack.java`, then continue with Phase 3 — Q13 Implement Queue using Stacks (LeetCode 232) — or revisit pending 🔴 items when ready.
 
 ### Next session
-Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (e.g., Binary Search or Valid Parentheses) or `return top == -1` check on P3-Q11. Reattempt Phase 0–2 pending/🔴 items (`Q11`, `Q12`, `Q14`, `Q16–Q17`, `P1-Q11/Q12/Q14/Q15/Q17/Q18`, `P2-Q02–Q04`, `P2-Q07–Q10`, `P2-Q13–Q15`) when ready. If the learner wants to proceed with Phase 3, continue from Phase 3 Q12+.
+Start with a brief fundamentals checkpoint rather than automatically advancing: one short blank-editor recall (e.g., Binary Search or Min Stack) or the `else` duplicate-min push check on `MinStack.java`. Reattempt Phase 0–2 & Phase 3 pending/🔴 items (`Q11`, `Q12`, `Q14`, `Q16–Q17`, `P1-Q11/Q12/Q14/Q15/Q17/Q18`, `P2-Q02–Q04`, `P2-Q07–Q10`, `P2-Q13–Q15`, `P3-Q12`) when ready. If the learner wants to proceed with Phase 3, continue from Phase 3 Q13+.
 
 ### Earlier learner-specific observations
 These are observations from the conversation, not a comprehensive assessment of ability.
@@ -283,7 +285,7 @@ Status markers: `🟢` = done & verified (no missing edge cases) · `🟡` = att
 - [ ] 🟡 09. Reorder List *(LeetCode 143)*
 - [ ] 🟡 10. Implement Stack and Queue *(Not on LeetCode as one combined problem)*
 - [ ] 🟡 11. Valid Parentheses *(LeetCode 20)*
-- [ ] 12. Min Stack *(LeetCode 155)*
+- [ ] 🔴 12. Min Stack *(LeetCode 155)*
 - [ ] 13. Implement Queue using Stacks *(LeetCode 232)*
 - [ ] 14. Daily Temperatures *(LeetCode 739)*
 - [ ] 15. Kth Largest Element in an Array *(LeetCode 215)*
