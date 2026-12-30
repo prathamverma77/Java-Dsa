@@ -1,5 +1,6 @@
 package phase3;
 
+import java.util.Arrays;
 import java.util.Stack;
 
 public class DailyTemperatures {
@@ -18,5 +19,22 @@ public class DailyTemperatures {
         }
 
         return answer;
+    }
+
+    public static void main(String[] args) {
+        int[] t1 = {73, 74, 75, 71, 69, 72, 76, 73};
+        System.out.println(Arrays.toString(dailyTemperatures(t1))); // [1, 1, 4, 2, 1, 1, 0, 0]
+
+        int[] t2 = {30, 40, 50, 60};
+        System.out.println(Arrays.toString(dailyTemperatures(t2))); // [1, 1, 1, 0]
+
+        int[] t3 = {50, 50, 40};
+        System.out.println(Arrays.toString(dailyTemperatures(t3))); // [0, 0, 0]
+
+        int[] t4 = {50, 50, 60};
+        System.out.println(Arrays.toString(dailyTemperatures(t4))); // [2, 1, 0]
+
+        int[] t5 = {30};
+        System.out.println(Arrays.toString(dailyTemperatures(t5))); // [0]
     }
 }
